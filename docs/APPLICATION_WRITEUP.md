@@ -28,11 +28,11 @@ I built **MolRL**, a system implementing the Design-Make-Test-Analyze (DMTA) par
 
 ### Key Technical Components
 
-**1. Bayesian Optimization with Molecular Kernels**
+**1. Bayesian Optimization with Molecular Similarity**
 
-Standard BO uses Euclidean distance, but molecular similarity is better captured by Tanimoto distance on fingerprints. I implemented a GP surrogate with Tanimoto kernel, enabling:
-- Sample-efficient optimization (4x better than random search)
-- Principled uncertainty quantification for exploration/exploitation
+Standard BO uses Euclidean distance, but molecular similarity is better captured by Tanimoto distance on fingerprints. I implemented a surrogate model using fingerprint-based similarity, enabling:
+- Sample-efficient optimization (2.5x better than random search)
+- Uncertainty-aware exploration/exploitation trade-off
 - Batch acquisition for parallel wet-lab evaluation
 
 **2. Surrogate Oracle with Realistic Constraints**
@@ -50,14 +50,16 @@ Beyond BO, I implemented policy gradient methods that learn molecular design str
 
 ## Results
 
-Benchmarking on ZINC-250 dataset (234 drug-like molecules), QED optimization with 5% noise:
+Benchmarking on ZINC-250 dataset (234 drug-like molecules), QED optimization with 5% Gaussian noise (simulating experimental variance):
 
-| Method | Best Score | Queries→0.7 | Queries→0.8 | Efficiency |
-|--------|------------|-------------|-------------|------------|
+| Method | Best Score* | Queries→0.7 | Queries→0.8 | Efficiency |
+|--------|-------------|-------------|-------------|------------|
 | Random Search | 1.07±0.03 | 9.0 | 12.3 | 1.0x |
 | **Bayesian Opt (EI)** | 1.07±0.02 | **3.7** | **3.7** | **2.5x** |
 | Bayesian Opt (UCB) | 1.05±0.01 | 5.0 | 7.0 | 1.8x |
 | Contextual Bandit | 1.04±0.00 | 6.3 | 7.7 | 1.4x |
+
+*Noisy observations; scores >1.0 reflect measurement noise on high-QED molecules.
 
 ![Benchmark Results](benchmark_results.png)
 
@@ -73,7 +75,7 @@ This work directly addresses challenges mentioned in the role:
 |-----------------|-------------------|
 | RL frameworks for DMTA cycles | `DMTAOrchestrator` coordinates closed-loop optimization |
 | Expensive queries + noise | Oracle with configurable noise, budgets, caching |
-| Reward models | Learned surrogate models for binding affinity |
+| Reward models | Surrogate models for QED, binding affinity, multi-objective |
 | Policy evaluation | Comprehensive metrics (regret, sample efficiency, AUC) |
 | Synthetic data engines | Surrogate oracles for offline policy training |
 
@@ -84,8 +86,8 @@ This work directly addresses challenges mentioned in the role:
 **Why BO outperforms RL here**: With limited query budgets (<1000), BO's sample efficiency dominates. RL shines when we can generate synthetic rollouts or have access to cheap simulators for pre-training. The hybrid approach—pre-training policies on surrogate models, then fine-tuning with BO-guided real experiments—is likely optimal.
 
 **Implementation challenges solved**:
-- GP scalability: Used inducing points for >1000 molecule libraries
-- Acquisition optimization: Direct selection from discrete candidate set
+- Discrete optimization: Direct selection from candidate library (no continuous relaxation)
+- Fallback robustness: k-NN surrogate when GP libraries unavailable
 - Exploration bonuses: UCB-style acquisition prevents premature convergence
 
 ---
@@ -114,8 +116,8 @@ python main.py benchmark # Full agent comparison
 
 ## Prior Relevant Work
 
-- **ARIA** (github.com/rtj1/aria): Iterative attack agent using Reflexion pattern for self-improvement loops—similar closed-loop learning paradigm
-- **Distributed LoRA Trainer**: Production ML infrastructure (DDP, DeepSpeed, W&B)—relevant for scaling training at Terray's data volumes
+- **ARIA** ([github.com/rtj1/aria](https://github.com/rtj1/aria)): Iterative attack agent using Reflexion pattern for self-improvement loops—similar closed-loop learning paradigm
+- **Distributed LoRA Trainer** ([github.com/rtj1/ddp-lora-trainer-](https://github.com/rtj1/ddp-lora-trainer-)): Production ML infrastructure (DDP, DeepSpeed, W&B)—relevant for scaling training at Terray's data volumes
 
 ---
 
