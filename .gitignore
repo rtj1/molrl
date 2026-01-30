@@ -65,3 +65,4 @@ Thumbs.db
 # Environment
 .env
 .env.local
+docs/APPLICATION_WRITEUP.*
