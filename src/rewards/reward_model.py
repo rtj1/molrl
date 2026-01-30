@@ -327,3 +327,113 @@ class LearnedRewardModel(RewardModel):
                 predictions.append(pred)
 
         return np.std(predictions)
+
+    def test_time_adapt(
+        self,
+        molecule: Molecule,
+        observed_score: float,
+        n_steps: int = 5,
+        learning_rate: Optional[float] = None,
+    ) -> Dict[str, float]:
+        """
+        Test-Time Training: Adapt model on single observation at inference.
+
+        This technique fine-tunes the model on new data points as they arrive,
+        allowing rapid adaptation to distribution shifts or new chemical series.
+
+        Key for drug discovery where:
+        - New assay data arrives incrementally
+        - Chemical series have local structure-activity relationships
+        - Quick adaptation beats full retraining
+
+        Args:
+            molecule: New molecule with observed score
+            observed_score: Experimental result for this molecule
+            n_steps: Number of gradient steps for adaptation
+            learning_rate: Learning rate for TTT (default: 10x base LR)
+
+        Returns:
+            Dict with adaptation metrics
+        """
+        if not TORCH_AVAILABLE:
+            return {"adapted": False}
+
+        # Store original LR
+        original_lr = self.optimizer.param_groups[0]['lr']
+        ttt_lr = learning_rate or (original_lr * 10)  # Higher LR for fast adaptation
+
+        # Temporarily increase learning rate
+        for param_group in self.optimizer.param_groups:
+            param_group['lr'] = ttt_lr
+
+        # Prepare single-sample batch
+        fp = molecule.get_fingerprint()
+        fp_tensor = torch.tensor(fp, dtype=torch.float32).unsqueeze(0)
+        target_tensor = torch.tensor([observed_score], dtype=torch.float32)
+
+        # Quick adaptation steps
+        self.model.train()
+        losses = []
+        for _ in range(n_steps):
+            pred = self.model(fp_tensor).squeeze()
+            loss = F.mse_loss(pred, target_tensor)
+
+            self.optimizer.zero_grad()
+            loss.backward()
+            self.optimizer.step()
+            losses.append(loss.item())
+
+        # Restore original learning rate
+        for param_group in self.optimizer.param_groups:
+            param_group['lr'] = original_lr
+
+        # Also add to training data for future batch training
+        self.add_training_data(molecule, observed_score)
+
+        return {
+            "adapted": True,
+            "initial_loss": losses[0] if losses else 0,
+            "final_loss": losses[-1] if losses else 0,
+            "n_steps": n_steps,
+        }
+
+    def test_time_batch_adapt(
+        self,
+        molecules: List[Molecule],
+        observed_scores: List[float],
+        n_steps: int = 10,
+    ) -> Dict[str, float]:
+        """
+        Batch test-time training on multiple new observations.
+
+        Useful when a batch of experimental results arrives together.
+        """
+        if not TORCH_AVAILABLE or len(molecules) == 0:
+            return {"adapted": False}
+
+        fps = np.vstack([mol.get_fingerprint() for mol in molecules])
+        fps_tensor = torch.tensor(fps, dtype=torch.float32)
+        targets_tensor = torch.tensor(observed_scores, dtype=torch.float32)
+
+        self.model.train()
+        losses = []
+
+        for _ in range(n_steps):
+            pred = self.model(fps_tensor).squeeze()
+            loss = F.mse_loss(pred, targets_tensor)
+
+            self.optimizer.zero_grad()
+            loss.backward()
+            self.optimizer.step()
+            losses.append(loss.item())
+
+        # Add to training data
+        for mol, score in zip(molecules, observed_scores):
+            self.add_training_data(mol, score)
+
+        return {
+            "adapted": True,
+            "initial_loss": losses[0] if losses else 0,
+            "final_loss": losses[-1] if losses else 0,
+            "improvement": (losses[0] - losses[-1]) / (losses[0] + 1e-8) if losses else 0,
+        }
