@@ -9,7 +9,6 @@ from abc import ABC, abstractmethod
 from typing import Dict, List, Optional, Tuple, Any
 from dataclasses import dataclass, field
 import numpy as np
-from collections import defaultdict
 import time
 
 from .molecule import Molecule

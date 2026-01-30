@@ -108,7 +108,7 @@ class DMTAOrchestrator:
             OptimizationResult with best molecule and full history
         """
         if self.config.verbose:
-            print(f"Starting DMTA optimization")
+            print("Starting DMTA optimization")
             print(f"  Max cycles: {self.config.max_cycles}")
             print(f"  Molecules per cycle: {self.config.molecules_per_cycle}")
             print(f"  Oracle budget: {self.oracle.max_queries}")
@@ -151,7 +151,7 @@ class DMTAOrchestrator:
 
         if self.config.verbose:
             print(f"\n{'='*50}")
-            print(f"Optimization complete!")
+            print("Optimization complete!")
             print(f"  Total cycles: {self._cycle_number + 1}")
             print(f"  Total time: {total_time:.1f}s")
             print(f"  Best score: {self._best_score:.4f}")

@@ -7,7 +7,6 @@ import numpy as np
 
 try:
     import matplotlib.pyplot as plt
-    import matplotlib.cm as cm
     MATPLOTLIB_AVAILABLE = True
 except ImportError:
     MATPLOTLIB_AVAILABLE = False

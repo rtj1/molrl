@@ -9,7 +9,6 @@ from typing import Dict, List, Optional, Tuple, Any
 import numpy as np
 
 try:
-    import gymnasium as gym
     from gymnasium import spaces
     GYM_AVAILABLE = True
 except ImportError:

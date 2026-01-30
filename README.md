@@ -204,16 +204,16 @@ This is exactly the approach used by modern AI-driven drug discovery companies.
 
 ## Benchmarking Results
 
-Sample benchmark on QED optimization (100 query budget):
+Benchmark on ZINC-250 dataset (234 molecules), QED optimization with 5% noise:
 
-| Agent | Best Score | Top-10 Mean | Queries to 0.7 |
-|-------|------------|-------------|----------------|
-| Random | 0.72 ± 0.05 | 0.68 | 85 |
-| BO (EI) | 0.89 ± 0.02 | 0.84 | 23 |
-| BO (UCB) | 0.87 ± 0.03 | 0.82 | 28 |
-| Contextual Bandit | 0.82 ± 0.04 | 0.78 | 45 |
+| Agent | Best Score | Queries→0.7 | Queries→0.8 | Efficiency |
+|-------|------------|-------------|-------------|------------|
+| Random | 1.07±0.03 | 9.0 | 12.3 | 1.0x |
+| BO (EI) | 1.07±0.02 | **3.7** | **3.7** | **2.5x** |
+| BO (UCB) | 1.05±0.01 | 5.0 | 7.0 | 1.8x |
+| Contextual Bandit | 1.04±0.00 | 6.3 | 7.7 | 1.4x |
 
-Bayesian Optimization achieves **~4x sample efficiency** over random search.
+Bayesian Optimization achieves **2.5x sample efficiency** over random search.
 
 ---
 

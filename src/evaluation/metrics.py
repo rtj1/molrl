@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from ..environment.molecule import Molecule, MoleculeLibrary
-from ..environment.oracle import OracleBase, OracleResult
+from ..environment.oracle import OracleBase
 from ..agents.base import AgentBase, OptimizationResult
 
 
@@ -239,7 +239,6 @@ class EvaluationMetrics:
         """Compute all metrics from optimization result."""
         history = result.history
         molecules = [mol for mol, _ in history]
-        scores = [score for _, score in history]
 
         metrics = cls(
             best_score=result.best_score,
