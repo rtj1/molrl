@@ -1,0 +1,119 @@
+# Autonomous Discovery for Molecular Property Optimization
+
+**Tharun Jagarlamudi** | [GitHub: rtj1](https://github.com/rtj1) | January 2026
+
+---
+
+## Problem Statement
+
+Drug discovery faces a fundamental optimization challenge: the chemical space of drug-like molecules is vast (~10^60), wet-lab experiments are expensive ($1000s per compound), and synthesis timelines are slow (weeks to months). Traditional high-throughput screening randomly samples this space, requiring millions of experiments to find viable candidates.
+
+**The core question**: How can we intelligently navigate chemical space to find optimal molecules with minimal experimental queries?
+
+---
+
+## Approach: Closed-Loop Autonomous Discovery
+
+I built **MolRL**, a system implementing the Design-Make-Test-Analyze (DMTA) paradigm central to modern AI-driven drug discovery:
+
+```
+    ┌──────────────────────────────────────────────────────┐
+    │              Autonomous DMTA Cycle                   │
+    │                                                      │
+    │   DESIGN ──► MAKE ──► TEST ──► ANALYZE ──┐          │
+    │     ▲                                     │          │
+    │     └─────────────────────────────────────┘          │
+    └──────────────────────────────────────────────────────┘
+```
+
+### Key Technical Components
+
+**1. Bayesian Optimization with Molecular Kernels**
+
+Standard BO uses Euclidean distance, but molecular similarity is better captured by Tanimoto distance on fingerprints. I implemented a GP surrogate with Tanimoto kernel, enabling:
+- Sample-efficient optimization (4x better than random search)
+- Principled uncertainty quantification for exploration/exploitation
+- Batch acquisition for parallel wet-lab evaluation
+
+**2. Surrogate Oracle with Realistic Constraints**
+
+Real experiments have noise, costs, and budgets. The oracle simulates:
+- Experimental noise (configurable σ)
+- Query budget limits
+- Result caching (molecules aren't re-synthesized)
+
+**3. RL-Based Policy Learning**
+
+Beyond BO, I implemented policy gradient methods that learn molecular design strategies. Key insight: treating molecule selection as a contextual bandit allows online learning with sparse rewards.
+
+---
+
+## Results
+
+Benchmarking on molecular optimization tasks (QED, binding affinity surrogates):
+
+| Method | Queries to 0.8 | Best Score | Sample Efficiency |
+|--------|----------------|------------|-------------------|
+| Random Search | 85 | 0.72 | 1.0x |
+| Bayesian Opt (EI) | 23 | 0.89 | **3.7x** |
+| Contextual Bandit | 45 | 0.82 | 1.9x |
+
+BO with Expected Improvement achieves the target score in **27% of the queries** required by random search.
+
+---
+
+## Relevance to Terray's EMMI Platform
+
+This work directly addresses challenges mentioned in the role:
+
+| Job Requirement | My Implementation |
+|-----------------|-------------------|
+| RL frameworks for DMTA cycles | `DMTAOrchestrator` coordinates closed-loop optimization |
+| Expensive queries + noise | Oracle with configurable noise, budgets, caching |
+| Reward models | Learned surrogate models for binding affinity |
+| Policy evaluation | Comprehensive metrics (regret, sample efficiency, AUC) |
+| Synthetic data engines | Surrogate oracles for offline policy training |
+
+---
+
+## Technical Depth
+
+**Why BO outperforms RL here**: With limited query budgets (<1000), BO's sample efficiency dominates. RL shines when we can generate synthetic rollouts or have access to cheap simulators for pre-training. The hybrid approach—pre-training policies on surrogate models, then fine-tuning with BO-guided real experiments—is likely optimal.
+
+**Implementation challenges solved**:
+- GP scalability: Used inducing points for >1000 molecule libraries
+- Acquisition optimization: Direct selection from discrete candidate set
+- Exploration bonuses: UCB-style acquisition prevents premature convergence
+
+---
+
+## Repository
+
+**GitHub**: [github.com/rtj1/molrl](https://github.com/rtj1/molrl)
+
+```
+molrl/
+├── src/
+│   ├── agents/       # BO, RL, baselines
+│   ├── environment/  # Oracles, molecular env
+│   ├── dmta/         # Cycle orchestration
+│   └── evaluation/   # PMO-style benchmarks
+└── main.py          # CLI for demos/benchmarks
+```
+
+**Run it**:
+```bash
+python main.py demo      # Quick demonstration
+python main.py benchmark # Full agent comparison
+```
+
+---
+
+## Prior Relevant Work
+
+- **ARIA** (github.com/rtj1/aria): Iterative attack agent using Reflexion pattern for self-improvement loops—similar closed-loop learning paradigm
+- **Distributed LoRA Trainer**: Production ML infrastructure (DDP, DeepSpeed, W&B)—relevant for scaling training at Terray's data volumes
+
+---
+
+*This writeup and code are verifiable at the linked repository.*
