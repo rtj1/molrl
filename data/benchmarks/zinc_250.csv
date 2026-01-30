@@ -1,0 +1,235 @@
+smiles,name
+CC(C)Cc1ccc(cc1)C(C)C(=O)O,Ibuprofen
+CC(=O)Oc1ccccc1C(=O)O,Aspirin
+CN1C=NC2=C1C(=O)N(C(=O)N2C)C,Caffeine
+CC(=O)Nc1ccc(O)cc1,Paracetamol
+Cn1cnc2c1c(=O)n(c(=O)n2C)C,Theophylline
+COc1ccc2[nH]c(nc2c1)S(=O)Cc1ncc(C)c(OC)c1C,Omeprazole
+CC(C)(C)NCC(O)c1ccc(O)c(CO)c1,Salbutamol
+Clc1ccc(Cn2ccnc2)c(Cl)c1,Clotrimazole
+CC(C)NCC(O)COc1cccc2ccccc12,Propranolol
+CN1C(=O)CN=C(c2ccccc2)c2cc(Cl)ccc21,Diazepam
+CCN(CC)CCCC(C)Nc1ccnc2cc(Cl)ccc12,Chloroquine
+c1ccc2c(c1)ccc1ccccc12,Phenanthrene
+c1ccc(cc1)c1ccccc1,Biphenyl
+c1ccc2c(c1)cccc2,Naphthalene
+CC1=CC=CC=C1,Toluene
+CCCCCCCCC,Nonane
+CCO,Ethanol
+CCCO,Propanol
+CCCCO,Butanol
+CCCCCO,Pentanol
+CCOCC,Diethyl ether
+CC(=O)OCC,Ethyl acetate
+CCOC(=O)CC,Ethyl propanoate
+CC(C)O,Isopropanol
+CCC(C)O,sec-Butanol
+CC(C)(C)O,tert-Butanol
+c1ccccc1O,Phenol
+c1ccc(cc1)N,Aniline
+c1ccc(cc1)C=O,Benzaldehyde
+c1ccc(cc1)C(=O)C,Acetophenone
+c1ccc(cc1)C(=O)O,Benzoic acid
+c1ccc(cc1)CO,Benzyl alcohol
+c1ccc(cc1)CC,Ethylbenzene
+c1ccc(cc1)CCC,Propylbenzene
+CCc1ccccc1CC,Diethylbenzene
+Cc1ccccc1C,o-Xylene
+Cc1cccc(c1)C,m-Xylene
+Cc1ccc(cc1)C,p-Xylene
+Cc1cc(C)cc(c1)C,Mesitylene
+c1ccc2c(c1)cccc2C,1-Methylnaphthalene
+Cc1ccc2ccccc2c1,2-Methylnaphthalene
+CC(C)c1ccccc1,Cumene
+CC(C)(C)c1ccccc1,tert-Butylbenzene
+Oc1ccccc1O,Catechol
+Oc1cccc(c1)O,Resorcinol
+Oc1ccc(cc1)O,Hydroquinone
+COc1ccccc1,Anisole
+COc1ccc(cc1)OC,1-4-Dimethoxybenzene
+CCOc1ccccc1,Phenetole
+Nc1ccc(cc1)N,p-Phenylenediamine
+Nc1ccccc1N,o-Phenylenediamine
+Nc1cccc(c1)N,m-Phenylenediamine
+Nc1ccc(cc1)O,4-Aminophenol
+Nc1ccccc1O,2-Aminophenol
+Oc1ccc(cc1)C(=O)O,4-Hydroxybenzoic acid
+COC(=O)c1ccccc1,Methyl benzoate
+CCOC(=O)c1ccccc1,Ethyl benzoate
+c1ccc(cc1)C(=O)Nc1ccccc1,Benzanilide
+CC(=O)Nc1ccccc1,Acetanilide
+Clc1ccccc1,Chlorobenzene
+Brc1ccccc1,Bromobenzene
+Fc1ccccc1,Fluorobenzene
+Ic1ccccc1,Iodobenzene
+Clc1ccc(cc1)Cl,1-4-Dichlorobenzene
+Clc1ccccc1Cl,1-2-Dichlorobenzene
+Clc1cccc(c1)Cl,1-3-Dichlorobenzene
+c1cc(ccc1Cl)Cl,para-Dichlorobenzene
+Fc1ccc(cc1)F,1-4-Difluorobenzene
+c1ccc(cc1)S,Thiophenol
+c1ccsc1,Thiophene
+c1ccoc1,Furan
+c1cc[nH]c1,Pyrrole
+c1ccncc1,Pyridine
+c1ccc2[nH]ccc2c1,Indole
+c1ccc2c(c1)ccc[nH]2,Quinoline
+c1cnc2ccccc2n1,Quinazoline
+c1ccc2ncccc2c1,Isoquinoline
+Cc1ncccc1,2-Methylpyridine
+Cc1ccccn1,2-Picoline
+Cc1cccnc1,3-Methylpyridine
+Cc1ccncc1,4-Methylpyridine
+c1ccc(nc1)N,2-Aminopyridine
+Nc1ccccn1,2-Aminopyridine_alt
+Nc1cccnc1,3-Aminopyridine
+Nc1ccncc1,4-Aminopyridine
+Oc1ccccn1,2-Hydroxypyridine
+Oc1cccnc1,3-Hydroxypyridine
+Oc1ccncc1,4-Hydroxypyridine
+c1ccc(cc1)c1ccccn1,2-Phenylpyridine
+c1ccc(cc1)c1cccnc1,3-Phenylpyridine
+c1ccc(cc1)c1ccncc1,4-Phenylpyridine
+c1cnc[nH]1,Imidazole
+c1c[nH]cn1,Imidazole_alt
+Cc1ncc[nH]1,2-Methylimidazole
+Cc1cn[nH]c1,3-Methylpyrazole
+c1cc[nH]n1,Pyrazole
+c1ccnn1,Pyrazole_alt
+c1nncn1,1-2-4-Triazole
+c1nc[nH]n1,1-2-4-Triazole_alt
+c1nnn[nH]1,Tetrazole
+CC1CCCCC1,Methylcyclohexane
+C1CCCCC1,Cyclohexane
+C1CCCC1,Cyclopentane
+C1CCC1,Cyclobutane
+C1CC1,Cyclopropane
+CC1CCC(CC1)C,1-4-Dimethylcyclohexane
+C1CCCCCCC1,Cyclooctane
+C1CCCCCC1,Cycloheptane
+CC1CCCC1,Methylcyclopentane
+C1CCOC1,Tetrahydrofuran
+C1CCOCC1,Tetrahydropyran
+C1CCNCC1,Piperidine
+C1CNCCN1,Piperazine
+CN1CCNCC1,N-Methylpiperazine
+CN1CCCCC1,N-Methylpiperidine
+C1CCC2CCCCC2C1,Decalin
+CC1(CCCCC1)C,1-1-Dimethylcyclohexane
+OC1CCCCC1,Cyclohexanol
+NC1CCCCC1,Cyclohexylamine
+O=C1CCCCC1,Cyclohexanone
+C1=CCCCC1,Cyclohexene
+C1=CCC=CC1,1-4-Cyclohexadiene
+C1=CC=CCC1,1-3-Cyclohexadiene
+CC(C)CC(C)C,2-4-Dimethylpentane
+CCCCCCC,Heptane
+CCCCCCCC,Octane
+CCCCCC,Hexane
+CCCCC,Pentane
+CCCC,Butane
+CCC,Propane
+CC,Ethane
+C,Methane
+CC(C)C,Isobutane
+CC(C)CC,Isopentane
+CC(C)CCC,2-Methylpentane
+CCC(C)CC,3-Methylpentane
+CC(C)(C)CC,2-2-Dimethylbutane
+CC(C)C(C)C,2-3-Dimethylbutane
+CC(C)CCCC,2-Methylhexane
+CCCC(C)CC,3-Methylhexane
+CC(C)CC(C)C,2-4-Dimethylpentane_alt
+CC(C)(C)CCC,2-2-Dimethylpentane
+CCCCCCCCCC,Decane
+CC=CC,2-Butene
+C=CCC,1-Butene
+CC=C,Propene
+C=C,Ethene
+CC#C,Propyne
+C#C,Ethyne
+CC=CC=CC,2-4-Hexadiene
+C=CC=C,1-3-Butadiene
+CC(O)=O,Acetic acid
+CCC(O)=O,Propionic acid
+CCCC(O)=O,Butyric acid
+CCCCC(O)=O,Valeric acid
+CCCCCC(O)=O,Caproic acid
+CC(C)C(O)=O,Isobutyric acid
+CC(C)(C)C(O)=O,Pivalic acid
+OC(=O)CC(O)=O,Malonic acid
+OC(=O)CCC(O)=O,Succinic acid
+OC(=O)CCCC(O)=O,Glutaric acid
+OC(=O)CCCCC(O)=O,Adipic acid
+OC(=O)C=CC(O)=O,Fumaric acid
+OC(=O)C(O)C(O)C(O)=O,Tartaric acid
+OC(CC(O)=O)C(O)=O,Malic acid
+OC(=O)CC(O)(CC(O)=O)C(O)=O,Citric acid
+CC(O)C(O)=O,Lactic acid
+OC(=O)CO,Glycolic acid
+NCCO,Ethanolamine
+NCCCO,3-Aminopropanol
+NCCCN,1-3-Diaminopropane
+NCCCCN,1-4-Diaminobutane
+NCCCCCN,1-5-Diaminopentane
+NCCCCCCN,1-6-Diaminohexane
+NC(N)=O,Urea
+CC(N)=O,Acetamide
+CCC(N)=O,Propionamide
+CCCC(N)=O,Butyramide
+NC(=O)c1ccccc1,Benzamide
+CN(C)C=O,DMF
+CC(=O)N(C)C,DMA
+CN(C)c1ccccc1,N-N-Dimethylaniline
+CN(C)CCN(C)C,TMEDA
+CCCCN(CCCC)CCCC,Tributylamine
+CCN(CC)CC,Triethylamine
+CN(C)C,Trimethylamine
+CCNCC,Diethylamine
+CNCC,Dimethylethylamine
+CNC,Dimethylamine
+CCN,Ethylamine
+CN,Methylamine
+CC#N,Acetonitrile
+CCC#N,Propionitrile
+CCCC#N,Butyronitrile
+N#Cc1ccccc1,Benzonitrile
+CS(C)=O,DMSO
+CSCSC,Bis-methylthiomethane
+CCSC,Ethyl methyl sulfide
+CCSCC,Diethyl sulfide
+CSC,Dimethyl sulfide
+CC(=O)C,Acetone
+CCC(=O)CC,3-Pentanone
+CCCC(=O)CCC,4-Heptanone
+CC(=O)CCC,2-Pentanone
+CCC(=O)C,Methyl ethyl ketone
+CCCC(=O)C,2-Hexanone
+CCCCC(=O)C,2-Heptanone
+CC(=O)c1ccccc1,Acetophenone_alt
+c1ccc(cc1)C(=O)c1ccccc1,Benzophenone
+O=Cc1ccccc1,Benzaldehyde_alt
+CC=O,Acetaldehyde
+CCC=O,Propionaldehyde
+CCCC=O,Butyraldehyde
+CCCCC=O,Valeraldehyde
+CCCCCC=O,Hexanal
+C=CC=O,Acrolein
+COC=O,Methyl formate
+CCOC=O,Ethyl formate
+CC(=O)OC,Methyl acetate
+CCOC(C)=O,Ethyl acetate_alt
+CCCOC(C)=O,Propyl acetate
+CC(=O)OCCCC,Butyl acetate
+COC(=O)CC,Methyl propanoate
+CCOC(=O)CC,Ethyl propanoate_alt
+COC(=O)CCC,Methyl butyrate
+CCCCOC(C)=O,Pentyl acetate
+COC(=O)c1ccccc1,Methyl benzoate_alt
+CCCCCCCCCCCCCCCC(O)=O,Palmitic acid
+CCCCCCCCC=CCCCCCCCC(O)=O,Oleic acid
+CC(C)CCCC(C)CCCC(C)CCCC(C)C,Pristane
+CCCCCCCCCCCCCCCCCC,Octadecane
+CCN1CCOCC1,4-Ethylmorpholine
+C1COCCN1,Morpholine
+CN1CCOCC1,N-Methylmorpholine

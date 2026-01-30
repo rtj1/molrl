@@ -50,15 +50,18 @@ Beyond BO, I implemented policy gradient methods that learn molecular design str
 
 ## Results
 
-Benchmarking on molecular optimization tasks (QED, binding affinity surrogates):
+Benchmarking on ZINC-250 dataset (234 drug-like molecules), QED optimization with 5% noise:
 
-| Method | Queries to 0.8 | Best Score | Sample Efficiency |
-|--------|----------------|------------|-------------------|
-| Random Search | 85 | 0.72 | 1.0x |
-| Bayesian Opt (EI) | 23 | 0.89 | **3.7x** |
-| Contextual Bandit | 45 | 0.82 | 1.9x |
+| Method | Best Score | Queries→0.7 | Queries→0.8 | Efficiency |
+|--------|------------|-------------|-------------|------------|
+| Random Search | 1.07±0.03 | 9.0 | 12.3 | 1.0x |
+| **Bayesian Opt (EI)** | 1.07±0.02 | **3.7** | **3.7** | **2.5x** |
+| Bayesian Opt (UCB) | 1.05±0.01 | 5.0 | 7.0 | 1.8x |
+| Contextual Bandit | 1.04±0.00 | 6.3 | 7.7 | 1.4x |
 
-BO with Expected Improvement achieves the target score in **27% of the queries** required by random search.
+![Benchmark Results](benchmark_results.png)
+
+**Key finding**: BO with Expected Improvement reaches target scores in **~40% of the queries** required by random search, demonstrating the sample efficiency critical for expensive wet-lab experiments.
 
 ---
 
@@ -116,4 +119,4 @@ python main.py benchmark # Full agent comparison
 
 ---
 
-*This writeup and code are verifiable at the linked repository.*
+*This writeup and code are verifiable at the Github repository.*

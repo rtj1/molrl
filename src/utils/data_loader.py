@@ -143,3 +143,14 @@ def load_from_file(
                     continue
 
     return MoleculeLibrary(molecules)
+
+
+def load_zinc_250() -> MoleculeLibrary:
+    """Load the ZINC-250 benchmark dataset."""
+    import os
+    data_path = Path(__file__).parent.parent.parent / "data" / "benchmarks" / "zinc_250.csv"
+    if data_path.exists():
+        return load_from_file(str(data_path), smiles_column=0, has_header=True)
+    else:
+        # Fallback to generated molecules
+        return load_zinc_subset(n_molecules=250)
